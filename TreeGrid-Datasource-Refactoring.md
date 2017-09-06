@@ -1,15 +1,15 @@
-h1. Problematic
+# Problem
 
 The current tree grid implementation is married to the idea that the source is a flat list of rows with a parent/child relationship defined in the data using a parentId property. This translates poorly to a situation where the contents of any parent are fetched asynchronously. 
 
-h1. Components and Responsibilities
+## Components and Responsibilities
 
 A tree grid requires three components:
 - TreeGrid extension, that takes care of the view side of things (expand/collapse toggles...)
 - TreeGridDataSource, which transforms the tree into a flat structure, taking into consideration which treenodes are expanded or collapsed
 - TreeSource, which represents the hierarchical data
 
-h2. TreeSource
+## TreeSource
 
 The TreeSource is the interface between the actual data source and the TreeGridDataSource. If necessary, this TreeSource needs to be aware of sorting and filtering. It needs to communicate changes to its data through events to the TreeGridDataSource.
 
