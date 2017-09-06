@@ -14,6 +14,7 @@ A tree grid requires three components:
 The TreeSource is the interface between the actual data source and the TreeGridDataSource. If necessary, this TreeSource needs to be aware of sorting and filtering. It needs to communicate changes to its data through events to the TreeGridDataSource.
 
 It has the following methods:
+- isReady(): boolean // returns if the datasource is ready and loaded
 - getRecordCount(): number // returns the total number of rows in the grid (optional)
 - getRootNodes(): Promise<any[]> // returns the root nodes
 - hasChildren(parent: any) // returns whether the given node has children
