@@ -23,3 +23,7 @@ It has the following methods:
 - sort(comparator: function) // tells the treesource to apply the sorting and trigger any data change events (optional, only required if sorting is enabled on the grid)
 - getStatistics(): object // return the grid statistics
 - getRecordById(id: any): any // return the record with the given id; this id will already have been known so retrieve from a cache (no Promise return value allowed here)
+
+## DefaultTreeSource
+
+The DefaultTreeSource is the TreeSource that turns a flat list of records with a parentId property into hierarchical data. It takes a DataSource as a delegate to retrieve this flat list of records, and builds an internal tree structure based on the input data. It also responds to data changes in the delegate appropriately, so that the internal tree structure is kept up to date.
