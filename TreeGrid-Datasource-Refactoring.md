@@ -16,7 +16,7 @@ The TreeSource is the interface between the actual data source and the TreeGridD
 It has the following methods:
 - isReady(): boolean // returns true when the methods below are safe to be called
 - getRecordCount(): number // returns the total number of rows in the grid (optional)
-- getRootNodes(): Promise<any[]> // returns the root nodes
+- getRootNodes(start?: number, end?: number): Promise<any[]> // returns the root nodes within the start->end window if specified
 - hasChildren(parent: any) // returns whether the given node has children
 - children(parent: any, start?: number, end?: number): Promise<any[]> // returns child nodes within the start->end window if specified
 - countChildren(parent: any): number // returns the number of children in the given node (optional)
