@@ -19,7 +19,7 @@ It has the following methods:
 - getRootNodes(start?: number, end?: number): Promise<any[]> // returns the root nodes within the start->end window if specified
 - hasChildren(parent: any) // returns whether the given node has children
 - children(parent: any, start?: number, end?: number): Promise<any[]> // returns child nodes within the start->end window if specified
-- countChildren(parent: any): number // returns the number of children in the given node
+- countChildren(parent: any): Promise<number> // returns the number of children in the given node
 - countRootNodes(): number; // returns the number of root nodes
 - filter(settings: object, predicate: function) // tells the treesource to apply the filter and trigger any data change events. Keep in mind that if a child matches the filter, its ancestors should match the filter also in order to be shown in the results. (optional, only required if filtering is enabled on the grid)
 - sort(comparator: function, settings: object) // tells the treesource to apply the sorting and trigger any data change events (optional, only required if sorting is enabled on the grid)
