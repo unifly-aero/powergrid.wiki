@@ -6,7 +6,9 @@ The current tree grid implementation is married to the idea that the source is a
 
 A tree grid requires three components:
 - TreeGrid extension, that takes care of the view side of things (expand/collapse toggles...)
-- TreeGridDataSource, which transforms the tree into a flat structure, taking into consideration which treenodes are expanded or collapsed
+- TreeGridDataSource, which transforms the tree into a flat structure, taking into consideration which treenodes are expanded or collapsed: two flavors
+-- SyncTreeGridDataSource which is focused on performance with in-memory treesources, and assumes the given treesource does not return any Promises
+-- AsyncTreeGridDataSource which is aimed at asynchronous treesources, but sacrifices performance and some functionality.
 - TreeSource, which represents the hierarchical data
 
 ## TreeSource
@@ -16,10 +18,10 @@ The TreeSource is the interface between the actual data source and the TreeGridD
 It has the following methods:
 - isReady(): boolean // returns true when the methods below are safe to be called. i.e. the treesource should at least know the number of root nodes.
 - getRecordCount(): number // returns the total number of rows in the grid (optional)
-- getRootNodes(start?: number, end?: number): Promise<any[]> // returns the root nodes within the start->end window if specified
+- getRootNodes(start?: number, end?: number): (any[]|Promise<any[]>) // returns the root nodes within the start->end window if specified
 - hasChildren(parent: any) // returns whether the given node has children
-- children(parent: any, start?: number, end?: number): Promise<any[]> // returns child nodes within the start->end window if specified
-- countChildren(parent: any): Promise<number> // returns the number of children in the given node
+- children(parent: any, start?: number, end?: number): (any[]|Promise<any[]>) // returns child nodes within the start->end window if specified
+- countChildren(parent: any): (number|Promise<number>) // returns the number of children in the given node
 - countRootNodes(): number; // returns the number of root nodes
 - filter(settings: object, predicate: function) // tells the treesource to apply the filter and trigger any data change events. Keep in mind that if a child matches the filter, its ancestors should match the filter also in order to be shown in the results. (optional, only required if filtering is enabled on the grid)
 - sort(comparator: function, settings: object) // tells the treesource to apply the sorting and trigger any data change events (optional, only required if sorting is enabled on the grid)
